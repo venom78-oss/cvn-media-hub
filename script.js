@@ -209,6 +209,7 @@ if (bookingForm) {
 
         const originalButtonText = submitButton.textContent;
         const formData = new FormData(bookingForm);
+        formData.set("_replyto", emailInput.value);
         const requestController = new AbortController();
         const requestTimeout = window.setTimeout(function () {
             requestController.abort();
@@ -226,6 +227,12 @@ if (bookingForm) {
                 throw new Error("The inquiry endpoint is not configured.");
             }
 
+            if (window.location.protocol === "file:") {
+                throw new Error(
+                    "The booking form requires the website server to send inquiries. Please email cyrilsitati886@gmail.com or WhatsApp +254 792 758 384."
+                );
+            }
+
             const response = await fetch(endpoint, {
                 method: "POST",
                 headers: {
@@ -235,14 +242,28 @@ if (bookingForm) {
                 signal: requestController.signal
             });
 
+            const contentType = (response.headers.get("content-type") || "").toLowerCase();
+            if (!contentType.includes("application/json")) {
+                if (response.status === 404 || response.status === 405) {
+                    throw new Error(
+                        "The booking service (/api/inquiries) is not running on this server. Run the ASP.NET Core server or contact cyrilsitati886@gmail.com / WhatsApp +254 792 758 384."
+                    );
+                }
+                throw new Error(
+                    "We couldn't confirm your inquiry was sent. Please email cyrilsitati886@gmail.com or WhatsApp +254 792 758 384."
+                );
+            }
+
             let result;
             try {
                 result = await response.json();
             } catch (error) {
-                throw new Error("The submission service returned an unreadable response.");
+                throw new Error(
+                    "We couldn't confirm your inquiry was sent. Please email cyrilsitati886@gmail.com or WhatsApp +254 792 758 384."
+                );
             }
 
-            if (!response.ok || result.success !== true) {
+            if (!response.ok || String(result.success).toLowerCase() !== "true") {
                 throw new Error(result.message || "The inquiry service did not accept the request.");
             }
 
@@ -264,9 +285,17 @@ if (bookingForm) {
         } catch (error) {
             console.error("Inquiry submission failed:", error.message);
             status.classList.add("is-error");
-            status.textContent =
-                error.message ||
-                "We couldn't confirm your inquiry was sent. Please email cyrilsitati886@gmail.com or WhatsApp +254 792 758 384.";
+            if (error.name === "AbortError") {
+                status.textContent =
+                    "The request timed out. Please email cyrilsitati886@gmail.com or WhatsApp +254 792 758 384.";
+            } else if (error instanceof TypeError) {
+                status.textContent =
+                    "Could not connect to the booking server. Please email cyrilsitati886@gmail.com or WhatsApp +254 792 758 384.";
+            } else {
+                status.textContent =
+                    error.message ||
+                    "We couldn't confirm your inquiry was sent. Please email cyrilsitati886@gmail.com or WhatsApp +254 792 758 384.";
+            }
         } finally {
             window.clearTimeout(requestTimeout);
             submitButton.disabled = false;

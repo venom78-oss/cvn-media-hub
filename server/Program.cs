@@ -99,7 +99,15 @@ app.MapPost("/api/inquiries", async (HttpContext context) =>
         return Results.BadRequest(new { success = false, message = "A valid form submission is required." });
     }
 
-    var form = await context.Request.ReadFormAsync();
+    IFormCollection form;
+    try
+    {
+        form = await context.Request.ReadFormAsync();
+    }
+    catch (Exception)
+    {
+        return Results.BadRequest(new { success = false, message = "The form submission could not be read. Please check your entries and try again." });
+    }
     var remoteAddress = context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
     var now = DateTimeOffset.UtcNow;
 
