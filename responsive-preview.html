@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>CVN MEDIA HUB Responsive Preview</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: "DM Sans", Arial, sans-serif;
+            color: #24211d;
+            background: #f6f2e9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 1.25rem;
+        }
+
+        h1 {
+            margin: 0 0 0.35rem;
+            font: 600 clamp(1.6rem, 3vw, 2.4rem) Georgia, serif;
+        }
+
+        .intro {
+            margin: 0 0 1.25rem;
+            color: #6f685f;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .controls label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-weight: 600;
+        }
+
+        .controls input {
+            accent-color: #9b753f;
+            width: 1.1rem;
+            height: 1.1rem;
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(var(--visible-count, 3), minmax(0, 1fr));
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .preview-card {
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid rgba(36, 33, 29, 0.18);
+            border-radius: 12px;
+            background: #fffdf8;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .preview-card[hidden] {
+            display: none;
+        }
+
+        .preview-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid rgba(36, 33, 29, 0.14);
+        }
+
+        .preview-heading strong {
+            letter-spacing: 0.08em;
+        }
+
+        .preview-heading span {
+            color: #6f685f;
+            font-size: 0.85rem;
+        }
+
+        .preview-stage {
+            height: min(72svh, 760px);
+            min-height: 360px;
+            overflow: auto;
+            padding: 0.5rem;
+            background: #e8e1d5;
+        }
+
+        .scaled-frame {
+            position: relative;
+            margin-inline: auto;
+            overflow: hidden;
+            background: #fffdf8;
+        }
+
+        .scaled-frame iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: block;
+            border: 0;
+            background: #fffdf8;
+            transform-origin: top left;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 0.75rem;
+            }
+
+            .preview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-stage {
+                height: 72svh;
+                min-height: 480px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Responsive comparison</h1>
+    <p class="intro">Check or uncheck a device to show or hide its preview. Hide two to enlarge the one you want to inspect.</p>
+
+    <div class="controls" aria-label="Choose device previews">
+        <label><input type="checkbox" data-toggle="phone" checked> Phone</label>
+        <label><input type="checkbox" data-toggle="tablet" checked> Tablet</label>
+        <label><input type="checkbox" data-toggle="desktop" checked> Desktop</label>
+    </div>
+
+    <main class="preview-grid">
+        <section class="preview-card" data-preview="phone" data-width="390" data-height="844" aria-label="Phone preview">
+            <header class="preview-heading"><strong>PHONE</strong><span>390 × 844</span></header>
+            <div class="preview-stage"><div class="scaled-frame"><iframe src="index.html#home" title="CVN MEDIA HUB at phone width, 390 pixels"></iframe></div></div>
+        </section>
+
+        <section class="preview-card" data-preview="tablet" data-width="820" data-height="1180" aria-label="Tablet preview">
+            <header class="preview-heading"><strong>TABLET</strong><span>820 × 1180</span></header>
+            <div class="preview-stage"><div class="scaled-frame"><iframe src="index.html#home" title="CVN MEDIA HUB at tablet width, 820 pixels"></iframe></div></div>
+        </section>
+
+        <section class="preview-card" data-preview="desktop" data-width="1440" data-height="900" aria-label="Desktop preview">
+            <header class="preview-heading"><strong>DESKTOP</strong><span>1440 × 900</span></header>
+            <div class="preview-stage"><div class="scaled-frame"><iframe src="index.html#home" title="CVN MEDIA HUB at desktop width, 1440 pixels"></iframe></div></div>
+        </section>
+    </main>
+
+    <script>
+        const grid = document.querySelector(".preview-grid");
+        const cards = Array.from(document.querySelectorAll("[data-preview]"));
+        const toggles = Array.from(document.querySelectorAll("[data-toggle]"));
+
+        function fitPreviews() {
+            const visibleCards = cards.filter(function (card) {
+                return !card.hidden;
+            });
+
+            grid.style.setProperty("--visible-count", visibleCards.length);
+
+            visibleCards.forEach(function (card) {
+                const stage = card.querySelector(".preview-stage");
+                const frame = card.querySelector(".scaled-frame");
+                const iframe = card.querySelector("iframe");
+                const width = Number(card.dataset.width);
+                const height = Number(card.dataset.height);
+                const scale = Math.min(1, (stage.clientWidth - 16) / width);
+
+                iframe.style.width = width + "px";
+                iframe.style.height = height + "px";
+                iframe.style.transform = "scale(" + scale + ")";
+                frame.style.width = width * scale + "px";
+                frame.style.height = height * scale + "px";
+            });
+        }
+
+        toggles.forEach(function (toggle) {
+            toggle.addEventListener("change", function () {
+                const card = cards.find(function (item) {
+                    return item.dataset.preview === toggle.dataset.toggle;
+                });
+
+                card.hidden = !toggle.checked;
+                fitPreviews();
+            });
+        });
+
+        window.addEventListener("resize", fitPreviews);
+        window.addEventListener("load", fitPreviews, { once: true });
+        fitPreviews();
+    </script>
+</body>
+</html>
