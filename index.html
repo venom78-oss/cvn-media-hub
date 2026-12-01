@@ -143,7 +143,7 @@
             <img
                 class="hero-image"
                 src="assets/hero-photography.jpg"
-                width="959"
+                width="853"
                 height="1280"
                 alt=""
                 fetchpriority="high"
@@ -390,8 +390,8 @@
                     <figure class="photographer-image">
                         <img
                             src="assets/photographer-photo.jpeg"
-                            width="1599"
-                            height="1066"
+                            width="853"
+                            height="1280"
                             alt="Cyril Sitati, photographer at CVN MEDIA HUB"
                             loading="lazy"
                             decoding="async"
@@ -619,12 +619,12 @@
                             <h3>Basic</h3>
                             <p class="package-price">KSh 35,000</p>
                             <ul class="package-features">
-                                <li>Full day photography</li>
+                                <li>Full-day photography</li>
                                 <li>3 to 5 minute highlight video</li>
                                 <li>100 or more edited photos</li>
                                 <li>We deliver within 72 hours.</li>
                             </ul>
-                            <a href="#contact" class="btn btn-secondary" data-package="weddingBasic" data-service="Wedding Photography">Inquire about Basic</a>
+                            <a href="#contact" class="btn btn-secondary" data-package="weddingPhotoBasic" data-service="Wedding Photography">Inquire about Basic</a>
                         </article>
 
                         <article class="package-card package-card-featured">
@@ -632,13 +632,13 @@
                             <h3>Silver</h3>
                             <p class="package-price">KSh 45,000</p>
                             <ul class="package-features">
-                                <li>Full day photography</li>
+                                <li>Full-day photography</li>
                                 <li>10 to 15 minute cinematic video</li>
                                 <li>200 or more edited photos</li>
                                 <li>Drone coverage</li>
                                 <li>We deliver within 72 hours.</li>
                             </ul>
-                            <a href="#contact" class="btn btn-primary" data-package="weddingSilver" data-service="Wedding Photography">Inquire about Silver</a>
+                            <a href="#contact" class="btn btn-primary" data-package="weddingPhotoSilver" data-service="Wedding Photography">Inquire about Silver</a>
                         </article>
 
                         <article class="package-card">
@@ -653,7 +653,57 @@
                                 <li>Elegant photo album</li>
                                 <li>We deliver within 72 hours.</li>
                             </ul>
-                            <a href="#contact" class="btn btn-secondary" data-package="weddingPremium" data-service="Wedding Photography">Inquire about Premium</a>
+                            <a href="#contact" class="btn btn-secondary" data-package="weddingPhotoPremium" data-service="Wedding Photography">Inquire about Premium</a>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="package-group">
+                    <h3 class="package-group-title">Wedding Photo + Videography Packages</h3>
+                    <div class="packages-grid">
+                        <article class="package-card">
+                            <p class="package-label">PHOTO + VIDEO PACKAGE</p>
+                            <h3>Basic</h3>
+                            <p class="package-price">KSh 100,000</p>
+                            <ul class="package-features">
+                                <li>Essential wedding coverage</li>
+                                <li>Full-day photography and videography</li>
+                                <li>Professionally edited photographs</li>
+                                <li>1–2 minute wedding highlight video</li>
+                                <li>Digital delivery of photographs and videos</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-secondary" data-package="weddingPhotoVideoBasic" data-service="Wedding Photography">Inquire about Basic</a>
+                        </article>
+
+                        <article class="package-card package-card-featured">
+                            <p class="package-label">PHOTO + VIDEO PACKAGE</p>
+                            <h3>Premium</h3>
+                            <p class="package-price">KSh 200,000</p>
+                            <ul class="package-features">
+                                <li>Enhanced cinematic wedding coverage</li>
+                                <li>Everything in Basic, plus:</li>
+                                <li>Full cinematic wedding film</li>
+                                <li>Professionally produced wedding highlights</li>
+                                <li>Drone aerial footage</li>
+                                <li>Premium wedding photo album</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-primary" data-package="weddingPhotoVideoPremium" data-service="Wedding Photography">Inquire about Premium</a>
+                        </article>
+
+                        <article class="package-card">
+                            <p class="package-label">PHOTO + VIDEO PACKAGE</p>
+                            <h3>VIP</h3>
+                            <p class="package-price">KSh 300,000</p>
+                            <ul class="package-features">
+                                <li>Exclusive, comprehensive wedding coverage</li>
+                                <li>Everything in Premium, plus:</li>
+                                <li>Dedicated professional photography team</li>
+                                <li>Dedicated videography team</li>
+                                <li>Multiple-camera coverage</li>
+                                <li>Extended event coverage where agreed</li>
+                                <li>Priority editing and delivery</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-secondary" data-package="weddingPhotoVideoVip" data-service="Wedding Photography">Inquire about VIP</a>
                         </article>
                     </div>
                 </div>
@@ -754,8 +804,7 @@
                         <input type="hidden" name="submission_id" id="submission-id">
 
                         <div class="form-honeypot" aria-hidden="true">
-                            <label for="website">Leave this field empty</label>
-                            <input id="website" name="_honey" type="text" tabindex="-1" autocomplete="off">
+                            <input name="_honey" type="text" tabindex="-1" autocomplete="off">
                         </div>
 
                         <div class="form-group">
@@ -811,9 +860,14 @@
                                     <option value="Event Coverage, KSh 15,000">Event Coverage, KSh 15,000</option>
                                 </optgroup>
                                 <optgroup label="Wedding Photography">
-                                    <option value="Wedding: Basic, KSh 35,000">Wedding: Basic, KSh 35,000</option>
-                                    <option value="Wedding: Silver, KSh 45,000">Wedding: Silver, KSh 45,000</option>
-                                    <option value="Wedding: Premium, KSh 65,000">Wedding: Premium, KSh 65,000</option>
+                                    <option value="Wedding Photography: Basic, KSh 35,000">Basic, KSh 35,000</option>
+                                    <option value="Wedding Photography: Silver, KSh 45,000">Silver, KSh 45,000</option>
+                                    <option value="Wedding Photography: Premium, KSh 65,000">Premium, KSh 65,000</option>
+                                </optgroup>
+                                <optgroup label="Wedding Photo + Videography">
+                                    <option value="Wedding Photo + Videography: Basic, KSh 100,000">Basic, KSh 100,000</option>
+                                    <option value="Wedding Photo + Videography: Premium, KSh 200,000">Premium, KSh 200,000</option>
+                                    <option value="Wedding Photo + Videography: VIP, KSh 300,000">VIP, KSh 300,000</option>
                                 </optgroup>
                             </select>
                         </div>

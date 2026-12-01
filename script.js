@@ -88,9 +88,12 @@ const packageChoices = {
     sessionStandard: "Photo Session: Standard, KSh 6,000",
     sessionPremium: "Photo Session: Premium, KSh 10,000",
     eventCoverage: "Event Coverage, KSh 15,000",
-    weddingBasic: "Wedding: Basic, KSh 35,000",
-    weddingSilver: "Wedding: Silver, KSh 45,000",
-    weddingPremium: "Wedding: Premium, KSh 65,000"
+    weddingPhotoBasic: "Wedding Photography: Basic, KSh 35,000",
+    weddingPhotoSilver: "Wedding Photography: Silver, KSh 45,000",
+    weddingPhotoPremium: "Wedding Photography: Premium, KSh 65,000",
+    weddingPhotoVideoBasic: "Wedding Photo + Videography: Basic, KSh 100,000",
+    weddingPhotoVideoPremium: "Wedding Photo + Videography: Premium, KSh 200,000",
+    weddingPhotoVideoVip: "Wedding Photo + Videography: VIP, KSh 300,000"
 };
 
 if (preferredDate) {
@@ -333,9 +336,9 @@ const chatFaqRules = [
             "We deliver the packages listed on this page within 72 hours. We confirm custom coverage timing in your written quote before you book."
     },
     {
-        pattern: /\b(wedding|bridal|marriage)\b.*\b(price|cost|package|budget|how much|ksh|rate|fee|basic|silver|premium)\b|\b(price|cost|package|budget|how much|ksh|rate|fee|basic|silver|premium)\b.*\b(wedding|bridal|marriage)\b/,
+        pattern: /\b(wedding|bridal|marriage)\b.*\b(prices?|costs?|packages?|budget|how much|ksh|rate|fee|basic|silver|premium|vip)\b|\b(prices?|costs?|packages?|budget|how much|ksh|rate|fee|basic|silver|premium|vip)\b.*\b(wedding|bridal|marriage)\b/,
         answer:
-            "Wedding photography packages are: Basic at KSh 35,000 (full-day photography, 100+ edited photos, and a 3–5 minute highlight video); Silver at KSh 45,000 (200+ edited photos, 10–15 minute cinematic video, and drone coverage); and Premium at KSh 65,000 (300+ edited photos, 15–20 minute cinematic video, drone coverage, and a photo album)."
+            "Wedding photography packages: Basic is KSh 35,000, Silver is KSh 45,000, and Premium is KSh 65,000. Wedding photo + videography packages: Basic is KSh 100,000, Premium is KSh 200,000, and VIP is KSh 300,000. See the package cards for each tier's coverage and deliverables."
     },
     {
         pattern: /\b(photo session|portrait session|portraits?)\b.*\b(price|cost|package|budget|how much|ksh|rate|fee|basic|standard|premium)\b|\b(price|cost|package|budget|how much|ksh|rate|fee|basic|standard|premium)\b.*\b(photo session|portrait session|portraits?)\b/,
@@ -348,9 +351,9 @@ const chatFaqRules = [
             "Full-day event coverage is KSh 15,000 and includes 200+ edited photos and a highlight slideshow. Tell us the event type, date, and location to confirm availability."
     },
     {
-        pattern: /\b(price|cost|package|packages|budget|how much|ksh|rate|fee|basic|standard|silver|premium)\b/,
+        pattern: /\b(price|prices|cost|costs|package|packages|budget|how much|ksh|rate|fee|basic|standard|premium|vip)\b/,
         answer:
-            "Our listed packages include photo sessions from KSh 3,000, full-day event coverage at KSh 15,000, and wedding photography from KSh 35,000. The package cards show inclusions and prices; custom coverage is quoted based on your requirements."
+            "Our listed packages include photo sessions from KSh 3,000, full-day event coverage at KSh 15,000, wedding photography from KSh 35,000, and wedding photo + videography from KSh 100,000. The package cards show inclusions and prices; custom coverage is quoted based on your requirements."
     },
     {
         pattern: /\b(book|booking|date|available|availability|reserve|deposit|pay|payment|cancel|reschedule)\b/,
